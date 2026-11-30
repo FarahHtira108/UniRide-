@@ -1,15 +1,11 @@
--- UniRide DB - fixed for import
-CREATE DATABASE IF NOT EXISTS uniride CHARACTER SET utf8 COLLATE utf8_general_ci;
-USE uniride;
-
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : 127.0.0.1
--- Généré le : mar. 24 nov. 2026 à 09:42
+-- Généré le : lun. 30 nov. 2026 à 16:35
 -- Version du serveur : 10.4.32-MariaDB
--- Version de PHP : 8.2.12
+-- Version de PHP : 8.1.25
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -56,6 +52,47 @@ INSERT INTO `appuser` (`idUser`, `nom`, `prenom`, `email`, `password`, `telephon
 -- --------------------------------------------------------
 
 --
+-- Structure de la table `favorite`
+--
+
+CREATE TABLE `favorite` (
+  `idFavorite` int(11) NOT NULL,
+  `idUser` int(11) NOT NULL,
+  `idTrip` int(11) NOT NULL,
+  `dateAjout` date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `fedilitecomtpe`
+--
+
+CREATE TABLE `fedilitecomtpe` (
+  `idUser` int(11) NOT NULL,
+  `points` int(11) NOT NULL,
+  `niveau` varchar(250) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `offre`
+--
+
+CREATE TABLE `offre` (
+  `idOffre` int(11) NOT NULL,
+  `code` varchar(250) NOT NULL,
+  `description` varchar(250) NOT NULL,
+  `poucentage` int(11) NOT NULL,
+  `dateExpiration` date NOT NULL,
+  `maxUtilisations` int(11) NOT NULL,
+  `statut` varchar(250) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Structure de la table `paiement`
 --
 
@@ -81,6 +118,21 @@ CREATE TABLE `reservation` (
   `dateReservation` date NOT NULL,
   `nbPlaces` int(11) NOT NULL,
   `statut` varchar(250) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `review`
+--
+
+CREATE TABLE `review` (
+  `idReview` int(11) NOT NULL,
+  `idUser` int(11) NOT NULL,
+  `idTrip` int(11) NOT NULL,
+  `note` int(11) NOT NULL,
+  `commentaire` varchar(500) DEFAULT NULL,
+  `dateReview` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 -- --------------------------------------------------------
@@ -201,6 +253,26 @@ ALTER TABLE `appuser`
   ADD PRIMARY KEY (`idUser`);
 
 --
+-- Index pour la table `favorite`
+--
+ALTER TABLE `favorite`
+  ADD PRIMARY KEY (`idFavorite`),
+  ADD UNIQUE KEY `uq_favorite_user_trip` (`idUser`,`idTrip`),
+  ADD KEY `fk_favorite_trip` (`idTrip`);
+
+--
+-- Index pour la table `fedilitecomtpe`
+--
+ALTER TABLE `fedilitecomtpe`
+  ADD KEY `fk_fed` (`idUser`);
+
+--
+-- Index pour la table `offre`
+--
+ALTER TABLE `offre`
+  ADD PRIMARY KEY (`idOffre`);
+
+--
 -- Index pour la table `paiement`
 --
 ALTER TABLE `paiement`
@@ -214,6 +286,14 @@ ALTER TABLE `reservation`
   ADD PRIMARY KEY (`idReservation`),
   ADD KEY `fk_reservation_user` (`idUser`),
   ADD KEY `fk_reservation_trip` (`idTrip`);
+
+--
+-- Index pour la table `review`
+--
+ALTER TABLE `review`
+  ADD PRIMARY KEY (`idReview`),
+  ADD UNIQUE KEY `uq_review_user_trip` (`idUser`,`idTrip`),
+  ADD KEY `fk_review_trip` (`idTrip`);
 
 --
 -- Index pour la table `role`
@@ -268,6 +348,18 @@ ALTER TABLE `appuser`
   MODIFY `idUser` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
+-- AUTO_INCREMENT pour la table `favorite`
+--
+ALTER TABLE `favorite`
+  MODIFY `idFavorite` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `offre`
+--
+ALTER TABLE `offre`
+  MODIFY `idOffre` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT pour la table `paiement`
 --
 ALTER TABLE `paiement`
@@ -278,6 +370,12 @@ ALTER TABLE `paiement`
 --
 ALTER TABLE `reservation`
   MODIFY `idReservation` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT pour la table `review`
+--
+ALTER TABLE `review`
+  MODIFY `idReview` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT pour la table `role`
@@ -308,6 +406,19 @@ ALTER TABLE `vehiculephoto`
 --
 
 --
+-- Contraintes pour la table `favorite`
+--
+ALTER TABLE `favorite`
+  ADD CONSTRAINT `fk_favorite_trip` FOREIGN KEY (`idTrip`) REFERENCES `trip` (`idTrip`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_favorite_user` FOREIGN KEY (`idUser`) REFERENCES `appuser` (`idUser`) ON DELETE CASCADE;
+
+--
+-- Contraintes pour la table `fedilitecomtpe`
+--
+ALTER TABLE `fedilitecomtpe`
+  ADD CONSTRAINT `fk_fed` FOREIGN KEY (`idUser`) REFERENCES `appuser` (`idUser`);
+
+--
 -- Contraintes pour la table `paiement`
 --
 ALTER TABLE `paiement`
@@ -319,6 +430,13 @@ ALTER TABLE `paiement`
 ALTER TABLE `reservation`
   ADD CONSTRAINT `fk_reservation_trip` FOREIGN KEY (`idTrip`) REFERENCES `trip` (`idTrip`),
   ADD CONSTRAINT `fk_reservation_user` FOREIGN KEY (`idUser`) REFERENCES `appuser` (`idUser`);
+
+--
+-- Contraintes pour la table `review`
+--
+ALTER TABLE `review`
+  ADD CONSTRAINT `fk_review_trip` FOREIGN KEY (`idTrip`) REFERENCES `trip` (`idTrip`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_review_user` FOREIGN KEY (`idUser`) REFERENCES `appuser` (`idUser`) ON DELETE CASCADE;
 
 --
 -- Contraintes pour la table `trip`
