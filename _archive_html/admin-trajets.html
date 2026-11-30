@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniRide Admin — Trajets</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<div class="layout">
+<aside class="sidebar">
+  <a class="logo" href="index.html">Uni<span>Ride</span></a>
+  <small>Back office</small>
+  <a class="lien" href="admin-dashboard.html">📊 Tableau de bord</a>
+  <a class="lien" href="admin-utilisateurs.html">👥 Utilisateurs</a>
+  <a class="lien" href="admin-roles.html">🛡️ Rôles</a>
+  <a class="lien actif" href="admin-trajets.html">🚗 Trajets</a>
+  <div class="bas">
+    <a class="lien" href="index.html">🌐 Voir le site</a>
+    <a class="lien" href="#" id="btnDeconnexion">🚪 Déconnexion</a>
+  </div>
+</aside>
+<div class="contenu">
+  <div class="topbar"><h1>Trajets</h1><span class="admin-nom" id="adminNom">👤 …</span></div>
+  <div id="message" class="alert" style="display:none"></div>
+  <div class="panel">
+    <div class="outils">
+      <input type="search" id="recherche" placeholder="Rechercher (lieu, conducteur, email)…">
+      <select id="filtreStatut"><option value="">Tous les statuts</option><option value="en_ligne">En ligne</option><option value="annule">Annulés</option></select>
+    </div>
+    <p id="compteur" style="margin-bottom:10px;color:#4b5d73"></p>
+    <table>
+      <thead><tr><th>ID</th><th>Trajet</th><th>Conducteur</th><th>Départ</th><th>Prix</th><th>Places</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="corps"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+<script src="admin.js"></script>
+<script src="admin-trajets.js"></script>
+</body>
+</html>

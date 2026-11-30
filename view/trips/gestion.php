@@ -1,0 +1,8 @@
+<div class="page-large">
+  <div class="trip-entete"><div><h1>Gestion des trajets</h1><p class="sous-titre-gauche">Administration de tous les trajets publiés sur UniRide.</p></div><a class="btn btn-gris" href="index.php?page=trips">Voir le Front Office</a></div>
+  <p class="trip-compteur"><?= count($trips) ?> trajet(s) enregistré(s)</p>
+  <div class="table-responsive"><table class="table-trips"><thead><tr><th>Trajet</th><th>Conducteur</th><th>Véhicule</th><th>Date départ</th><th>Prix</th><th>Places</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
+  <?php foreach ($trips as $t): ?><tr><td><?= e($t['lieuDepart'].' → '.$t['lieuArrivee']) ?></td><td><?= e($t['conducteur']) ?></td><td><?= e($t['marque'].' '.$t['modele']) ?></td><td><?= e(date('d/m/Y',strtotime($t['dateDepart']))) ?></td><td><?= e(prixFr($t['prix'])) ?></td><td><?= (int)$t['nbPlacesDisponibles'] ?></td><td><?= e($t['statut']) ?></td><td><div class="actions-ligne"><a class="btn btn-sm btn-gris" href="index.php?page=detail-trajet&id=<?= (int)$t['idTrip'] ?>">Détails</a><a class="btn btn-sm btn-gris" href="index.php?page=modifier-trajet&id=<?= (int)$t['idTrip'] ?>">Modifier</a><form method="post" action="index.php?page=supprimer-trajet" onsubmit="return confirm('Supprimer ce trajet ?')"><input type="hidden" name="csrf" value="<?= e($csrf) ?>"><input type="hidden" name="idTrip" value="<?= (int)$t['idTrip'] ?>"><button class="btn btn-sm btn-danger">Supprimer</button></form></div></td></tr><?php endforeach; ?>
+  <?php if (!$trips): ?><tr><td colspan="8">Aucun trajet enregistré.</td></tr><?php endif; ?>
+  </tbody></table></div>
+</div>
