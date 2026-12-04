@@ -1,0 +1,30 @@
+/* Module réservations & paiements — compléments (utilise style.css et vehicule.css) */
+.bandeau-test{background:#fff7e0;border-left:4px solid #b45309;color:#7a4a05;padding:12px 16px;border-radius:10px;margin-bottom:20px}
+.carte-t .trajet{font-size:1.15rem;font-weight:700;color:var(--marine);margin:4px 0}
+.carte-t .prix{font-size:1.5rem;font-weight:800;color:var(--turquoise);margin:8px 0}
+.carte-t .prix small{font-size:.8rem;color:#6b7a8c;font-weight:500}
+.reserver-form{display:none;margin-top:14px;padding-top:14px;border-top:1px solid #e6edf2}
+.reserver-form.ouvert{display:block}
+.reserver-form .field{margin-bottom:10px}
+.reserver-form .field select{width:100%}
+.etat-en_attente{background:#b45309}
+.etat-confirmee,.etat-paye{background:var(--turquoise)}
+.etat-annulee,.etat-echoue{background:#d93025}
+.etat-rembourse{background:#6b7a8c}
+.note-paiement{color:#6b7a8c;font-size:.85rem;margin:6px 0 10px}
+.sous-titre{margin:40px 0 14px;color:var(--marine)}
+.panel-simple{background:var(--blanc);border-radius:16px;padding:8px 20px;box-shadow:var(--ombre);overflow-x:auto}
+.table-simple{width:100%;border-collapse:collapse}
+.table-simple th,.table-simple td{padding:12px 10px;text-align:left;border-bottom:1px solid #e6edf2}
+.table-simple th{color:var(--marine);font-size:.88rem}
+.table-simple .vide{text-align:center;color:#6b7a8c}
+.carte-t .btn-sm,.carte-r .btn-sm{padding:8px 16px;font-size:.85rem;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600;color:#fff;background:var(--turquoise)}
+.carte-r .btn-danger{background:#d93025}
+
+/* Formulaire de paiement : select + blocs carte / virement */
+.field select{width:100%;padding:12px 14px;border:1.5px solid #cfd9e2;border-radius:10px;font-size:1rem;color:var(--nuit);background:#fbfdfe;font-family:inherit}
+.field select:focus{outline:none;border-color:var(--turquoise);box-shadow:0 0 0 4px rgba(0,181,143,.18);background:var(--blanc)}
+.field select.invalide{border-color:#d93025}
+.bloc-mode{margin-top:4px}
+.ligne-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:480px){.ligne-2{grid-template-columns:1fr}}

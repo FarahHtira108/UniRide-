@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniRide Admin — Réservations</title>
+  <link rel="stylesheet" href="../front/style.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="../front/vehicule.css">
+  <link rel="stylesheet" href="../front/reservation.css">
+</head>
+<body class="admin">
+<div class="layout">
+<aside class="sidebar">
+  <a class="logo" href="../front/index.html">Uni<span>Ride</span></a>
+  <small>Back office</small>
+  <a class="lien" href="admin-dashboard.html">📊 Tableau de bord</a>
+  <a class="lien" href="admin-utilisateurs.html">👥 Utilisateurs</a>
+  <a class="lien" href="admin-roles.html">🛡️ Rôles</a>
+  <a class="lien" href="admin-vehicules.html">🚗 Véhicules</a>
+  <a class="lien actif" href="admin-reservations.html">📅 Réservations</a>
+  <div class="bas">
+    <a class="lien" href="../front/index.html">🌐 Voir le site</a>
+    <a class="lien" href="#" id="btnDeconnexion">🚪 Déconnexion</a>
+  </div>
+</aside>
+<div class="contenu">
+  <div class="topbar"><h1>Réservations &amp; paiements</h1><span class="admin-nom" id="adminNom">👤 …</span></div>
+  <div id="message" class="alert" style="display:none"></div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>Réservations</span><strong id="sTotal">–</strong></div>
+    <div class="stat-card"><span>En attente</span><strong id="sAttente">–</strong></div>
+    <div class="stat-card"><span>Confirmées</span><strong id="sConfirmees">–</strong></div>
+    <div class="stat-card"><span>Encaissé (DT)</span><strong id="sEncaisse">–</strong></div>
+  </div>
+  <div class="panel">
+    <h3>Toutes les réservations</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Client</th><th>Trajet</th><th>Places</th><th>Total</th><th>Paiement</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="corpsRes"></tbody>
+    </table>
+  </div>
+  <div class="panel" style="margin-top:24px">
+    <h3>Tous les paiements</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Réservation</th><th>Client</th><th>Trajet</th><th>Montant</th><th>Date</th><th>Mode</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="corpsPay"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+<script src="admin.js"></script>
+<script src="admin-reservations.js"></script>
+</body>
+</html>

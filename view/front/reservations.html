@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniRide — Mes réservations</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vehicule.css">
+  <link rel="stylesheet" href="reservation.css">
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="index.html">Uni<span>Ride</span></a>
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="burger">☰</label>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="index.html#apropos">À propos</a>
+    <a href="connexion.html" class="visiteur">Connexion</a>
+    <a href="inscription.html" class="btn visiteur">S’inscrire</a>
+    <a href="profil.html" class="connecte">Mon profil</a>
+    <a href="../back/admin-dashboard.html" class="admin-lien">Administration</a>
+    <a href="#" id="btnDeconnexion" class="btn btn-outline connecte">Déconnexion</a>
+  </nav>
+</header>
+<main>
+<section class="liste-v">
+  <div class="liste-tete">
+    <h1>Mes réservations</h1>
+    <a class="btn" href="trajets.html">+ Réserver un trajet</a>
+  </div>
+  <div id="message" class="alert" style="display:none"></div>
+
+  <div id="zonePaiement" class="form-v" style="display:none">
+    <div class="form-box">
+      <h2>Payer ma réservation</h2>
+      <p class="intro" id="resumePaiement"></p>
+      <form id="formPaiement" novalidate>
+        <input type="hidden" name="idReservation" value="">
+        <div class="field"><label>Mode de paiement</label><select name="modePaiement"></select></div>
+
+        <!-- Paiement par carte -->
+        <div id="blocCarte" class="bloc-mode" style="display:none">
+          <div class="field"><label>Titulaire de la carte</label>
+            <input type="text" name="titulaireCarte" maxlength="40" placeholder="Ex : Sami Ben Ali" autocomplete="off"></div>
+          <div class="field"><label>Numéro de carte</label>
+            <input type="text" name="numeroCarte" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" autocomplete="off"></div>
+          <div class="ligne-2">
+            <div class="field"><label>Date d'expiration</label>
+              <input type="text" name="expiration" inputmode="numeric" maxlength="5" placeholder="MM/AA" autocomplete="off"></div>
+            <div class="field"><label>Code CVV</label>
+              <input type="text" name="cvv" inputmode="numeric" maxlength="3" placeholder="123" autocomplete="off"></div>
+          </div>
+        </div>
+
+        <!-- Paiement par virement -->
+        <div id="blocVirement" class="bloc-mode" style="display:none">
+          <div class="field"><label>Titulaire du compte</label>
+            <input type="text" name="titulaireCompte" maxlength="40" placeholder="Ex : Sami Ben Ali" autocomplete="off"></div>
+          <div class="field"><label>RIB (20 chiffres)</label>
+            <input type="text" name="rib" inputmode="numeric" maxlength="24" placeholder="12 345 1234567890123 45" autocomplete="off"></div>
+        </div>
+
+        <p class="note-paiement">Paiement simulé : aucune donnée bancaire n'est demandée ni enregistrée.</p>
+        <p class="erreur-js" id="erreurJs"></p>
+        <div class="form-actions">
+          <button class="btn" type="submit">Confirmer le paiement</button>
+          <button class="btn-sm btn-gris" type="button" id="btnAnnulerPaiement">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="vide" class="vide-bloc" style="display:none">
+    <p>Vous n'avez pas encore de réservation.</p>
+  </div>
+  <div id="grille" class="grille-v"></div>
+
+  <h2 class="sous-titre">Mes paiements</h2>
+  <div class="panel-simple">
+    <table class="table-simple">
+      <thead><tr><th>N°</th><th>Trajet</th><th>Montant</th><th>Date</th><th>Mode</th><th>Statut</th></tr></thead>
+      <tbody id="corpsPaiements"></tbody>
+    </table>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-grid">
+    <div><a class="logo" href="index.html">Uni<span>Ride</span></a><p>Le covoiturage des étudiants : économique, écologique et convivial.</p></div>
+    <div><h4>Navigation</h4><ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="trajets.html">Trajets</a></li>
+      <li><a href="reservations.html">Mes réservations</a></li>
+      <li><a href="profil.html">Mon profil</a></li></ul></div>
+  </div>
+  <p class="copy">© 2026 UniRide — Tous droits réservés</p>
+</footer>
+<script src="app.js"></script>
+<script src="conducteur-nav.js"></script>
+<script src="reservation-nav.js"></script>
+<script src="reservations.js"></script>
+</body>
+</html>
