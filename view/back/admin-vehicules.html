@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniRide Admin — Véhicules</title>
+  <link rel="stylesheet" href="../front/style.css">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="../front/vehicule.css">
+</head>
+<body class="admin">
+<div class="layout">
+<aside class="sidebar">
+  <a class="logo" href="../front/index.html">Uni<span>Ride</span></a>
+  <small>Back office</small>
+  <a class="lien" href="admin-dashboard.html">📊 Tableau de bord</a>
+  <a class="lien" href="admin-utilisateurs.html">👥 Utilisateurs</a>
+  <a class="lien" href="admin-roles.html">🛡️ Rôles</a>
+  <a class="lien actif" href="admin-vehicules.html">🚗 Véhicules</a>
+  <div class="bas">
+    <a class="lien" href="../front/index.html">🌐 Voir le site</a>
+    <a class="lien" href="#" id="btnDeconnexion">🚪 Déconnexion</a>
+  </div>
+</aside>
+<div class="contenu">
+  <div class="topbar"><h1>Véhicules</h1><span class="admin-nom" id="adminNom">👤 …</span></div>
+  <div id="message" class="alert" style="display:none"></div>
+  <div class="stats-grid">
+    <div class="stat-card"><span>Véhicules</span><strong id="sTotal">–</strong></div>
+    <div class="stat-card"><span>Disponibles</span><strong id="sDispo">–</strong></div>
+    <div class="stat-card"><span>En maintenance</span><strong id="sMaint">–</strong></div>
+  </div>
+  <div class="panel">
+    <h3>Tous les véhicules</h3>
+    <table>
+      <thead><tr><th>ID</th><th>Immatriculation</th><th>Véhicule</th><th>Propriétaire</th><th>Statut</th><th>Actions</th></tr></thead>
+      <tbody id="corps"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+<script src="admin.js"></script>
+<script src="admin-vehicules.js"></script>
+</body>
+</html>

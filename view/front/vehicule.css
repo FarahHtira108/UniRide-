@@ -1,0 +1,33 @@
+/* Module véhicules — compléments (utilise les variables de style.css) */
+.liste-v{padding:40px 8%}
+.liste-tete{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.liste-tete h1{color:var(--marine)}
+.vide-bloc{background:var(--blanc);border-radius:16px;padding:40px;text-align:center;box-shadow:var(--ombre);color:#4b5d73}
+.vide-bloc p{margin-bottom:16px}
+.form-v{max-width:760px;margin:0 auto 32px}
+.form-v .form-box{max-width:none}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.field select{width:100%;padding:12px 14px;border:1.5px solid #cfd9e2;border-radius:10px;font-size:1rem;color:var(--nuit);background:#fbfdfe}
+.field select:focus{outline:none;border-color:var(--turquoise);box-shadow:0 0 0 4px rgba(0,181,143,.18)}
+.form-actions{display:flex;gap:12px;margin-top:8px}
+.grille-v{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.carte-v{background:var(--blanc);border-radius:16px;padding:24px;box-shadow:var(--ombre);border-top:4px solid var(--turquoise);text-align:left}
+.carte-v h3{margin:12px 0 4px;color:var(--marine)}
+.carte-v .meta{color:#4b5d73;font-size:.95rem;margin-bottom:12px}
+.plaque{display:inline-block;background:var(--blanc);color:var(--marine);font-family:Consolas,"Courier New",monospace;font-weight:700;letter-spacing:2px;padding:3px 12px;border-radius:6px;border:2px solid var(--marine);box-shadow:inset 0 -4px 0 var(--turquoise)}
+.etat{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.78rem;font-weight:600;color:var(--blanc)}
+.etat-disponible{background:var(--turquoise)}
+.etat-indisponible{background:#d93025}
+.etat-en_maintenance{background:#b45309}
+.actions-carte{display:flex;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #e6edf2}
+.carte-v .btn-sm,.form-v .btn-sm{padding:8px 16px;font-size:.85rem;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600;color:#fff;background:var(--turquoise)}
+.carte-v .btn-danger{background:#d93025}
+.form-v .btn-gris{background:#6b7a8c}
+@media(max-width:600px){.row3{grid-template-columns:1fr}.liste-v{padding:24px 5%}}
+/* Photo du véhicule */
+.photo-zone{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.photo-apercu{width:160px;height:110px;border-radius:12px;border:1.5px dashed #cfd9e2;background:#fbfdfe;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#6b7a8c;font-size:.85rem}
+.photo-apercu img{width:100%;height:100%;object-fit:cover;display:block}
+.field-photo small{font-weight:400;color:#6b7a8c}
+.carte-v .photo-v{width:calc(100% + 48px);height:170px;object-fit:cover;margin:-24px -24px 14px;display:block;border-radius:12px 12px 0 0}
+.carte-v .photo-v-vide{width:calc(100% + 48px);height:170px;margin:-24px -24px 14px;display:flex;align-items:center;justify-content:center;background:#eef3f6;color:#8a98a8;font-size:.9rem;border-radius:12px 12px 0 0}
