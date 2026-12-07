@@ -60,7 +60,13 @@
           <div class="photo-zone">
             <div class="photo-apercu" id="photoApercu"><span>Aucune photo</span></div>
             <input type="file" id="photoVehicule" name="photo" accept="image/jpeg,image/png,image/webp">
+            <button type="button" class="btn-sm" id="btnIdentifierIA">Identifier avec AI</button>
           </div>
+          <p class="ia-statut" id="iaStatut" role="status"></p>
+        </div>
+        <div class="field field-equip" id="champEquipements">
+          <label>Équipements du véhicule <small>(facultatif)</small></label>
+          <div class="choix-roles" id="listeEquipements"></div>
         </div>
         <p class="erreur-js" id="erreurJs"></p>
         <div class="form-actions">
@@ -75,6 +81,46 @@
     <p>Vous n'avez pas encore de véhicule.</p>
   </div>
   <div id="grille" class="grille-v"></div>
+
+  <div id="zoneDispo" class="form-v dispo-zone" style="display:none">
+    <div class="form-box">
+      <h2>Calendrier de disponibilité</h2>
+      <p class="intro">Choisissez un véhicule, cliquez sur un ou plusieurs jours du calendrier, puis indiquez s'il est disponible ou indisponible et les horaires.</p>
+      <div id="dispoMessage" class="alert" style="display:none" role="status"></div>
+      <div class="field"><label for="dispoVehicule">Véhicule</label><select id="dispoVehicule"></select></div>
+
+      <div class="cal-tete">
+        <button class="btn-sm btn-gris" type="button" id="calPrec" aria-label="Mois précédent">&lt;</button>
+        <strong id="calTitre"></strong>
+        <button class="btn-sm btn-gris" type="button" id="calSuiv" aria-label="Mois suivant">&gt;</button>
+      </div>
+      <div class="cal-grille" id="calGrille"></div>
+      <div class="cal-legende">
+        <span><i class="lg-dispo"></i>Disponible</span>
+        <span><i class="lg-indispo"></i>Indisponible</span>
+        <span><i class="lg-mixte"></i>Les deux (horaires différents)</span>
+        <span><i class="lg-sel"></i>Jour sélectionné</span>
+      </div>
+
+      <form id="formDispo" novalidate>
+        <p class="dispo-jours" id="dispoJours"></p>
+        <div class="row3">
+          <div class="field"><label for="dispoEtat">État</label>
+            <select id="dispoEtat"><option value="disponible">Disponible</option><option value="indisponible">Indisponible</option></select></div>
+          <div class="field"><label for="dispoDebut">Heure de début</label><input type="time" id="dispoDebut" value="08:00"></div>
+          <div class="field"><label for="dispoFin">Heure de fin</label><input type="time" id="dispoFin" value="18:00"></div>
+        </div>
+        <label class="role-option"><input type="checkbox" id="dispoJournee"><span>Toute la journée</span></label>
+        <div class="form-actions">
+          <button class="btn" type="submit" id="btnDispoEnregistrer">Enregistrer</button>
+          <button class="btn-sm btn-gris" type="button" id="btnDispoEffacer">Effacer la sélection</button>
+        </div>
+      </form>
+
+      <h3 class="dispo-titre">Disponibilités enregistrées</h3>
+      <div id="listeDispo"></div>
+    </div>
+  </div>
 </section>
 </main>
 <footer class="footer">

@@ -31,3 +31,52 @@
 .field-photo small{font-weight:400;color:#6b7a8c}
 .carte-v .photo-v{width:calc(100% + 48px);height:170px;object-fit:cover;margin:-24px -24px 14px;display:block;border-radius:12px 12px 0 0}
 .carte-v .photo-v-vide{width:calc(100% + 48px);height:170px;margin:-24px -24px 14px;display:flex;align-items:center;justify-content:center;background:#eef3f6;color:#8a98a8;font-size:.9rem;border-radius:12px 12px 0 0}
+/* Identification par IA */
+.ia-statut{margin:8px 0 0;font-size:.88rem;line-height:1.4}
+.ia-statut:empty{display:none}
+.ia-info{color:#4b5d73}
+.ia-ok{color:var(--turquoise-fonce)}
+.ia-alerte{color:#b26a00}
+.ia-erreur{color:#c0392b}
+.form-v .btn-sm:disabled{opacity:.6;cursor:wait}
+/* Équipements du véhicule (cases à cocher : styles .choix-roles / .role-option de style.css) */
+.field-equip small{font-weight:400;color:#6b7a8c}
+.carte-v .equip-v:not(:empty){margin:0 0 12px}
+/* Calendrier de disponibilité */
+.dispo-zone{margin-top:32px}
+.dispo-zone .btn-danger{background:#d93025}
+.dispo-zone .btn-sm:disabled,.dispo-zone .btn:disabled{opacity:.6;cursor:not-allowed}
+.cal-tete{display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px;color:var(--marine);font-size:1.05rem}
+.cal-grille{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-entete{text-align:center;font-size:.78rem;font-weight:700;color:#6b7a8c;padding:4px 0}
+.cal-jour{min-height:62px;border:1.5px solid #dbe5ec;border-radius:10px;background:#fbfdfe;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-family:inherit;color:var(--nuit)}
+.cal-jour:hover:not(:disabled){border-color:var(--turquoise)}
+.cal-num{font-weight:700}
+.cal-h{font-size:.62rem;line-height:1.15;opacity:.9;text-align:center}
+.cal-dispo{background:#d9f5ee;border-color:var(--turquoise);color:#00694f}
+.cal-indispo{background:#fde7e5;border-color:#d93025;color:#a31d13}
+.cal-mixte{background:linear-gradient(135deg,#d9f5ee 50%,#fde7e5 50%);border-color:#b45309;color:var(--nuit)}
+.cal-passe{opacity:.45;cursor:default}
+.cal-aujourdhui .cal-num{text-decoration:underline}
+.cal-sel{box-shadow:0 0 0 3px var(--marine);border-color:var(--marine)}
+.cal-legende{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:#4b5d73;margin:12px 0 18px}
+.cal-legende i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:1.5px solid}
+.lg-dispo{background:#d9f5ee;border-color:var(--turquoise)!important}
+.lg-indispo{background:#fde7e5;border-color:#d93025!important}
+.lg-mixte{background:linear-gradient(135deg,#d9f5ee 50%,#fde7e5 50%);border-color:#b45309!important}
+.lg-sel{background:#fbfdfe;border-color:var(--marine)!important;box-shadow:0 0 0 2px var(--marine)}
+.dispo-jours{margin:0 0 12px;color:var(--marine);font-weight:600;font-size:.95rem}
+.dispo-zone .role-option{margin-bottom:6px}
+.dispo-titre{margin:28px 0 8px;color:var(--marine)}
+.dispo-sous-titre{margin:14px 0 2px;font-size:.9rem;color:#6b7a8c}
+.ligne-dispo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #e6edf2}
+.ligne-dispo.passe{opacity:.55}
+.ld-date{flex:1 1 220px;font-weight:600;color:var(--marine)}
+.ld-heures{color:#4b5d73}
+.ld-actions{display:flex;gap:8px}
+.dispo-vide{color:#6b7a8c;font-size:.95rem}
+@media(max-width:600px){.cal-jour{min-height:48px}.cal-h{display:none}}
+/* Boutons des cartes : « Disponibilités » sur toute la largeur, « Modifier » et « Supprimer » côte à côte */
+.carte-v .actions-carte{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.carte-v .actions-carte .btn-sm{min-width:0;white-space:nowrap;text-align:center}
+.carte-v .actions-carte .btn-sm:first-child{grid-column:1 / -1}
