@@ -10,7 +10,27 @@ $estAdmin = !empty($utilisateur) && array_filter($utilisateur['roles'], function
   <label for="menu-toggle" class="burger">☰</label>
   <nav>
     <a href="view/index.html">Accueil</a>
-    <a href="index.php?page=trips" class="<?= navActive('trips', $currentPage) ?>">Trajets</a>
+    <!-- <a href="index.php?page=trips" class="<?= navActive('trips', $currentPage) ?>">Trajets</a> -->
+   
+
+
+
+  <a href="index.php?page=trips" class="<?= navActive('trips', $currentPage) ?>">
+    Trajets
+</a>
+
+<?php if (!empty($utilisateur)): ?>
+    <a href="index.php?page=recommandations"
+       class="<?= navActive('recommandations', $currentPage) ?>">
+        Recommandations
+    </a>
+<?php endif; ?>
+
+
+
+
+
+
     <?php if (!empty($utilisateur)): ?>
       <a href="view/profil.html">Mon profil</a>
       <a href="index.php?page=mes-trajets">Mes trajets</a>
