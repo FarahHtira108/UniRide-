@@ -1,0 +1,105 @@
+:root{--primary:#00B58F;--primary-dark:#00977A;--white:#FFFFFF;--navy:#08284D;--night:#0B132B;--bg:#F4F8FB;--line:#E5EBF1;--muted:#5B6B7F;--tint:#E6F7F2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--night);min-height:100vh;display:flex;flex-direction:column}
+a{text-decoration:none;color:inherit}
+
+/* Bandeau du haut */
+.topbar{background:var(--navy);color:var(--white)}
+.topbar-in{max-width:1440px;margin:auto;padding:0 40px;height:96px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:28px;font-weight:800;display:flex;align-items:center;gap:12px}
+.logo b{color:var(--primary)}
+.top-right{display:flex;align-items:center;gap:22px;font-size:15px}
+.top-right a{opacity:.8} .top-right a:hover,.top-right a.active{opacity:1}
+.chip{background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;font-size:14px}
+.user-switcher{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);padding:6px 12px;border-radius:10px}
+.user-switcher label{font-size:13px;color:#DCE6F2;margin:0}
+.user-switcher select{width:auto;padding:6px 10px;border-radius:8px;font-size:14px;border:0}
+
+/* Page */
+.page{max-width:1440px;margin:auto;width:100%;padding:44px 40px;flex:1}
+h1{font-size:36px;color:var(--navy)}
+.lead{color:var(--muted);margin:8px 0 28px;font-size:17px}
+.layout{display:grid;grid-template-columns:385px 1fr;gap:26px;align-items:start;margin-bottom:26px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+
+/* Cartes */
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(8,40,77,.04);overflow:hidden}
+.card-head{display:flex;align-items:center;gap:10px;padding:20px 24px;border-bottom:1px solid var(--line);font-size:19px;font-weight:700;color:var(--navy)}
+.card-head .grow{flex:1}
+.card-body{padding:22px 24px}
+.item{padding:14px 16px;border-radius:12px;background:var(--bg)}
+.item.on{background:var(--tint)}
+.item b{display:block;color:var(--navy)} .item small{color:var(--muted)}
+.list{display:grid;gap:10px}
+
+/* Boutons et champs */
+.btn{display:inline-block;border:0;border-radius:10px;padding:14px 22px;font-size:16px;font-weight:700;color:var(--white);background:var(--primary);cursor:pointer;transition:.15s}
+.btn:hover{background:var(--primary-dark)}
+.btn.sm{padding:8px 14px;font-size:13px}
+.btn.light{background:#EEF2F6;color:var(--navy)} .btn.light:hover{background:#E2E8F0}
+.btn.danger{background:#FEE2E2;color:#B91C1C} .btn.danger:hover{background:#FECACA}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;font-size:15px;background:var(--white);outline:none;color:var(--night)}
+input:focus,select:focus{border-color:var(--navy)}
+.code{display:inline-block;font-family:Consolas,monospace;font-weight:700;font-size:13px;border:2px dashed var(--navy);border-radius:6px;padding:3px 10px;color:var(--navy);letter-spacing:1px;white-space:nowrap}
+
+.foot{text-align:center;color:var(--muted);font-size:14px;padding:26px}
+
+@media(max-width:900px){
+  .layout,.bottom{grid-template-columns:1fr}
+  .page{padding:28px 18px} .topbar-in{padding:0 18px;height:80px}
+  h1{font-size:28px}
+}
+
+/* ===== Front : Offres & Fidélité ===== */
+.big{font-size:56px;font-weight:800;color:var(--primary);line-height:1.1;margin:4px 0 12px}
+.level{display:inline-block;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px;background:#FEF3C7;color:#92400E}
+.level.silver{background:#E5E7EB;color:#374151}
+.level.bronze{background:#FDE7D3;color:#9A4B12}
+.progress{height:10px;background:var(--line);border-radius:20px;overflow:hidden;margin:18px 0 8px}
+.progress i{display:block;height:100%;background:var(--primary);border-radius:20px;transition:width .4s}
+.next{font-size:14px;color:var(--muted)}
+
+.redeem{display:flex;gap:12px;margin-bottom:18px}
+.redeem input{flex:1;text-transform:uppercase;letter-spacing:1px}
+.msg{display:none;margin-bottom:18px;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600}
+.msg.ok{display:block;background:var(--tint);color:var(--primary-dark)}
+.msg.ko{display:block;background:#FEE2E2;color:#B91C1C}
+
+.offers{display:grid;gap:14px}
+.offer{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white);transition:.2s}
+.offer:hover{box-shadow:0 8px 24px rgba(8,40,77,.1)}
+.offer .pct{background:var(--primary);color:var(--white);min-width:96px;display:grid;place-items:center;font-size:26px;font-weight:800}
+.offer .info{padding:16px 18px;flex:1}
+.offer h3{font-size:17px;color:var(--navy)}
+.offer p{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.expired{opacity:.55} .expired .pct{background:#94A3B8}
+
+.history{list-style:none}
+.history li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.history li:last-child{border-bottom:0}
+.history .plus{color:var(--primary-dark);font-weight:700}
+.history .minus{color:#B91C1C;font-weight:700}
+
+@media(max-width:900px){.redeem{flex-direction:column}}
+
+/* ===== Métier avancé Front : Conseiller IA (API Gemini) ===== */
+.ai-card{margin-bottom:26px}
+.ai-badge{font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.ai-badge.ok{background:var(--tint);color:var(--primary-dark)}
+.ai-badge.warn{background:#FEF3C7;color:#92400E}
+.ai-note{background:#FEF3C7;color:#92400E;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;margin-bottom:18px}
+.ai-fields{display:grid;grid-template-columns:1fr 220px 1.6fr;gap:14px;margin-bottom:16px}
+.ai-fields label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.ai-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ai-result{margin-top:20px;padding:20px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.ai-result-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.ai-result-head h3{font-size:18px;color:var(--navy)}
+.ai-result-head small{font-size:12px;color:var(--muted)}
+.ai-conseil{font-size:15px;line-height:1.55;color:var(--night);margin-bottom:16px}
+.ai-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.ai-kpi{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ai-kpi small{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.ai-kpi strong{font-size:15px;color:var(--navy)}
+.ai-save{color:var(--primary-dark);font-weight:700}
+.ai-apply{margin-top:16px}
+@media(max-width:900px){.ai-fields{grid-template-columns:1fr}}

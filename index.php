@@ -1,55 +1,120 @@
-
 <?php
+declare(strict_types=1);
 
-// Front controller : toutes les pages PHP passent par index.php?page=xxx
-
-session_start();
 date_default_timezone_set('Africa/Tunis');
 
-require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/core/helpers.php';
+ini_set('session.use_strict_mode', '1');
+ini_set('session.cookie_httponly', '1');
+ini_set('session.cookie_samesite', 'Lax');
+session_start();
 
-spl_autoload_register(function ($classe) {
-    foreach (['core', 'controleurs', 'models'] as $dossier) {
-        $f = __DIR__ . '/' . $dossier . '/' . $classe . '.php';
+$sessionLifetime = 1800;
+if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > $sessionLifetime)) {
+    $_SESSION = [];
+    session_destroy();
+    session_start();
+}
+$_SESSION['last_activity'] = time();
 
-        if (is_file($f)) {
-            require_once $f;
-            return;
-        }
+header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'");
+
+require_once __DIR__ . '/controllers/OffreFideliteController.php';
+
+try {
+    $offreController    = new OffreController();
+    $fideliteController = new FideliteController();
+    $pageController     = new OffreFideliteController($offreController, $fideliteController);
+} catch (PDOException $ex) {
+    http_response_code(500);
+    exit('Erreur de connexion à la base uniride : ' . htmlspecialchars($ex->getMessage(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
+}
+
+function sendJson(array $data, int $status = 200): void
+{
+    http_response_code($status);
+    header('Content-Type: application/json; charset=UTF-8');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+function requirePostJson(): void
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+        sendJson(['ok' => false, 'message' => 'Méthode non autorisée.'], 405);
     }
-});
+}
 
-// Table de routage : page => [Contrôleur, méthode]
+$action = (string) ($_GET['action'] ?? 'offres');
 
-$routes = [
-    'trips' => ['TripController', 'index'],
+switch ($action) {
+    case 'home':
+    case 'offres':
+        $pageController->dispatch('front');
+        break;
 
-    'mes-trajets' => ['TripController', 'mesTrajets'],
+    case 'admin_offres':
+        $pageController->dispatch('back');
+        break;
 
-    'publier-trajet' => ['TripController', 'publier'],
+    case 'api_front':
+        $defaultUser = $fideliteController->findDefaultUser();
+        $idUser = (int) ($_SESSION['user_id'] ?? ($defaultUser['idUser'] ?? 0));
+        sendJson([
+            'ok'         => true,
+            'csrf'       => AuthGuard::getCsrfToken(),
+            'offres'     => array_map([OffreController::class, 'toArray'], $offreController->getOffresPubliques($idUser ?: null)),
+            'compte'     => $idUser > 0 ? FideliteController::compteToArray($fideliteController->getOuCreerCompte($idUser)) : null,
+            'historique' => $idUser > 0 ? array_map([FideliteController::class, 'historiqueToArray'], $fideliteController->getHistorique($idUser)) : [],
+        ]);
 
-    'generer-description' => ['TripController', 'genererDescription'],
+    case 'appliquer_code':
+        requirePostJson();
+        $defaultUser = $fideliteController->findDefaultUser();
+        $idUser = (int) ($_SESSION['user_id'] ?? ($defaultUser['idUser'] ?? 0));
+        sendJson($offreController->appliquerCode($_POST, $idUser));
 
-    'recommandations' => ['TripController', 'recommandations'],
+    case 'api_back':
+        $offres = $offreController->getAllOffres();
+        $adminUser = $fideliteController->findDefaultAdmin();
+        sendJson([
+            'ok'        => true,
+            'csrf'      => AuthGuard::getCsrfToken(),
+            'adminName' => $adminUser ? ($adminUser['prenom'] . ' ' . $adminUser['nom']) : 'Admin UniRide',
+            'stats'     => [
+                'offresActives' => $offreController->countOffresActives($offres),
+                'utilisations'  => $offreController->countUtilisations(),
+                'comptes'       => $fideliteController->countComptes(),
+                'points'        => $fideliteController->sumPointsDistribues(),
+            ],
+            'offres'    => array_map([OffreController::class, 'toArray'], $offres),
+            'comptes'   => array_map([FideliteController::class, 'compteToArray'], $fideliteController->getAllComptes()),
+        ]);
 
-    'ajouter-vehicule' => ['TripController', 'ajouterVehicule'],
+    case 'offre_save':
+        requirePostJson();
+        $errors = $offreController->save($_POST);
+        sendJson(['ok' => empty($errors), 'errors' => $errors, 'message' => 'Offre enregistrée avec succès.']);
 
-    'modifier-trajet' => ['TripController', 'modifier'],
+    case 'offre_desactiver':
+        requirePostJson();
+        $errors = $offreController->desactiver($_POST);
+        sendJson(['ok' => empty($errors), 'message' => empty($errors) ? 'Offre désactivée.' : $errors[0]]);
 
-    'supprimer-trajet' => ['TripController', 'supprimer'],
+    case 'offre_supprimer':
+        requirePostJson();
+        $errors = $offreController->supprimer($_POST);
+        sendJson(['ok' => empty($errors), 'message' => empty($errors) ? 'Offre supprimée.' : $errors[0]]);
 
-    'detail-trajet' => ['TripController', 'detail'],
+    case 'compte_ajuster':
+        requirePostJson();
+        $errors = $fideliteController->ajuster($_POST);
+        sendJson(['ok' => empty($errors), 'message' => empty($errors) ? 'Points ajustés avec succès.' : $errors[0]]);
 
-    'reserver-trajet' => ['TripController', 'reserver'],
-
-    'gestion-trajets' => ['TripController', 'gestion'],
-
-    'deconnexion' => ['HomeController', 'deconnexion'],
-];
-
-$page = $_GET['page'] ?? 'trips';
-
-[$classe, $methode] = $routes[$page] ?? ['HomeController', 'notFound'];
-
-(new $classe())->$methode();
+    default:
+        http_response_code(404);
+        echo '404 - Page not found';
+        break;
+}
